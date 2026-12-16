@@ -1,6 +1,6 @@
 # tether
 
-Cada terminal do **tether** lembra qual sessão do Claude Code (ou do soul-cli) está rodando nele e a retoma depois de qualquer reinício: fechou a janela, reiniciou o computador, o agente volta de onde parou.
+O **tether** é onde você trabalha com os seus agentes Soul. Você entra com a sua conta e encontra os seus agentes: eles guardam a sua memória e trabalham para você. Use cada um sozinho ou com as mãos do Claude Code. Quando o trabalho pede código, é o mesmo agente quem abre o Claude Code e o comanda, sem perder o que sabe. Você nunca começa do zero com um assistente que esquece; trabalha sempre com o seu agente, que cresce com você.
 
 ## Instalar (Windows 64 bits)
 
@@ -14,7 +14,7 @@ Não precisa de administrador. A linha escolhe sozinha qual das duas versões ba
 
 ## Antes de instalar
 
-- **Claude Code** instalado e com login feito: os terminais abrem o `claude`.
+- **Claude Code** instalado. O login na Anthropic só é preciso para usar o Claude Code sozinho: pela Soul, ele usa a conta do agente.
 - Só para a versão sem Node: **Node 24 ou mais novo** instalado e no PATH (https://nodejs.org), ou a variável `TETHER_NODE` apontando para o `node.exe`.
 - A versão com o Node embutido traz só o `node`, sem `npm` nem `npx`: ferramentas que dependem deles (por exemplo, um servidor MCP iniciado com `npx`) pedem o Node instalado na máquina.
 
