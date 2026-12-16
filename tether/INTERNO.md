@@ -15,7 +15,16 @@ npx electron-builder --win --x64 --config electron-builder.yml \
 ```
 
 Saem `tether-<v>-win-x64.exe` (NSIS, por usuário, sem escolha de pasta) e
-`tether-<v>-win-x64.zip`. A configuração é o `electron-builder.yml`; o
+`tether-<v>-win-x64.zip`, que exigem Node 24 na máquina. A variante com o Node
+embutido (`tether-<v>-win-x64-node.exe` e `.zip`) sai na mesma pasta:
+
+```sh
+node scripts/fetch-node.mjs
+npx electron-builder --win --x64 --config electron-builder.node.yml \
+  -c.directories.output=<pasta fora do repo> -c.extraMetadata.version=<v>
+```
+
+A configuração é o `electron-builder.yml`; o
 `scripts/installer.nsh` para a instalação quando a pasta instalada contém os
 dados do tether (`%LOCALAPPDATA%\tether`), que nunca se apagam.
 
@@ -26,7 +35,7 @@ saída, depois do build (e depois de assinar, quando houver assinatura):
 
 ```powershell
 $v = '<v>'
-$linhas = foreach ($f in "tether-$v-win-x64.exe", "tether-$v-win-x64.zip") {
+$linhas = foreach ($f in "tether-$v-win-x64.exe", "tether-$v-win-x64.zip", "tether-$v-win-x64-node.exe", "tether-$v-win-x64-node.zip") {
   "{0}  {1}" -f (Get-FileHash $f -Algorithm SHA256).Hash.ToLower(), $f
 }
 [IO.File]::WriteAllText("$PWD\SHA256SUMS", ($linhas -join "`n") + "`n")
@@ -40,14 +49,16 @@ versão nova.
 ```sh
 gh release create tether-v<v> --repo keepcoding-ai/shared --prerelease --latest=false \
   --title "tether <v>" --notes "<o que muda>" \
-  tether-<v>-win-x64.exe tether-<v>-win-x64.zip SHA256SUMS
+  tether-<v>-win-x64.exe tether-<v>-win-x64.zip \
+  tether-<v>-win-x64-node.exe tether-<v>-win-x64-node.zip SHA256SUMS
 ```
 
 `--latest=false` porque o repositório `shared` guarda outros projetos.
 
 Depois de publicar, atualizar o `tether/README.md` (links do download manual e
 tabela de versões). O `install.ps1` não muda: ele pega a maior `tether-v*` não
-rascunho (pré-lançamento vale) que tenha o `.exe` e o `SHA256SUMS`. Releases sem
+rascunho (pré-lançamento vale) que tenha o `.exe` que vai baixar (com ou sem
+`-node`, conforme a máquina; `TETHER_WITH_NODE=1` força o `-node`) e o `SHA256SUMS`. Releases sem
 `SHA256SUMS` (0.1.0 e 0.1.1) são ignoradas por ele. `TETHER_VERSION` fixa uma versão.
 
 ## Assinatura (pendência a decidir antes de publicar)
@@ -69,5 +80,6 @@ com o app **instalado** que o tetherd sobe e um terminal abre.
 
 - ASCII puro, sem BOM, sem `exit` (fecharia a janela em `irm | iex`), sem administrador.
 - Origem fixa em `keepcoding-ai/shared`; o `.exe` só roda se o sha256 bater.
-- Com um processo `tether` rodando ele para sem matar nada: o NSIS em modo
+- Com um processo `tether` rodando, ou outro que cite a pasta de instalação (o
+  `tether-ptyd` dura até 5 min depois de sair), ele para sem matar nada: o NSIS em modo
   silencioso poderia fechar os agentes da pessoa.

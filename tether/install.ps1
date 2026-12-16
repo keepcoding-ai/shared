@@ -7,8 +7,12 @@
 # atualiza a versao instalada. Os dados do tether (%LOCALAPPDATA%\tether) nao
 # sao tocados.
 #
+# Com Node 24+ (TETHER_NODE ou PATH) baixa tether-<v>-win-x64.exe; sem ele,
+# tether-<v>-win-x64-node.exe, que traz o Node. $env:TETHER_WITH_NODE = '1'
+# forca a segunda.
+#
 # Qual versao: a MAIOR tether-v* publicada (pre-lancamento vale) que tenha o
-# instalador e o SHA256SUMS. Para uma versao exata: $env:TETHER_VERSION = '0.1.2'
+# instalador a baixar e o SHA256SUMS. Para uma versao exata: $env:TETHER_VERSION = '0.1.2'
 # antes de rodar.
 #
 # O arquivo baixado so e' executado se a soma SHA-256 bater com a do SHA256SUMS
@@ -28,13 +32,19 @@
 
     function Fail($mensagem) { throw "TETHER: $mensagem" }
 
-    function ProgramaInstalado {
-        $padrao = Join-Path $env:LOCALAPPDATA 'Programs\tether\tether.exe'
-        if (Test-Path -LiteralPath $padrao -PathType Leaf) { return $padrao }
-        # Quem instalou uma versao antiga pode ter escolhido outra pasta, e a atualizacao a mantem.
+    # A pasta padrao e, para quem escolheu outra numa versao antiga (a atualizacao a mantem), a do registro.
+    function PastasDoTether {
+        Join-Path $env:LOCALAPPDATA 'Programs\tether'
         foreach ($chave in @(Get-ItemProperty -Path 'HKCU:\Software\*' -ErrorAction SilentlyContinue)) {
-            if (-not $chave.InstallLocation) { continue }
-            $candidato = Join-Path $chave.InstallLocation 'tether.exe'
+            if ($chave.InstallLocation -and (Test-Path -LiteralPath (Join-Path $chave.InstallLocation 'tether.exe'))) {
+                $chave.InstallLocation.TrimEnd('\')
+            }
+        }
+    }
+
+    function ProgramaInstalado {
+        foreach ($pasta in @(PastasDoTether)) {
+            $candidato = Join-Path $pasta 'tether.exe'
             if (Test-Path -LiteralPath $candidato -PathType Leaf) { return $candidato }
         }
         return $null
@@ -43,6 +53,16 @@
     function TetherAberto {
         if (Get-Process -Name 'tether' -ErrorAction SilentlyContinue) {
             Fail "o tether esta aberto. Encerre-o pelo menu Arquivo -> Sair e encerrar tudo (Ctrl+Shift+Q) e rode esta linha de novo. Nada foi alterado."
+        }
+        # Depois de sair, o tether-ptyd ainda roda da pasta instalada por ate 5 minutos.
+        $pastas = @(PastasDoTether)
+        foreach ($p in @(Get-CimInstance -ClassName Win32_Process -ErrorAction SilentlyContinue)) {
+            if ($p.ProcessId -eq $PID) { continue }
+            foreach ($pasta in $pastas) {
+                if ("$($p.ExecutablePath) $($p.CommandLine)".IndexOf("$pasta\", [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+                    Fail "o tether ainda tem um processo terminando ($($p.Name)). Espere 5 minutos (ou reinicie o computador) e rode esta linha de novo. Nada foi alterado."
+                }
+            }
         }
     }
 
@@ -59,20 +79,30 @@
         if ($arquitetura -eq 'x86' -and $env:PROCESSOR_ARCHITEW6432) { $arquitetura = $env:PROCESSOR_ARCHITEW6432 }
         if ($arquitetura -eq 'x86') { Fail "este computador e' de 32 bits, e o tether precisa de um Windows de 64 bits." }
 
-        $comoInstalarNode = "Instale o Node 24 ou mais novo (https://nodejs.org, ou: winget install OpenJS.NodeJS), abra uma janela NOVA do PowerShell e rode esta linha de novo."
-
+        # Com Node 24+ na maquina baixa a versao enxuta; sem ele, a que ja traz o Node (-node).
+        $node = $null
         if ($env:TETHER_NODE -and (Test-Path -LiteralPath $env:TETHER_NODE -PathType Leaf)) {
             $node = $env:TETHER_NODE
         } else {
             $achado = Get-Command node -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-            if (-not $achado) { Fail "o tether precisa do Node, e nao encontrei nenhum. $comoInstalarNode" }
-            $node = $achado.Source
+            if ($achado) { $node = $achado.Source }
         }
-
         $versaoNode = $null
-        try { $versaoNode = "$(& $node --version)".Trim() } catch { }
-        if ($versaoNode -notmatch '^v(\d+)\.') { Fail "o Node em $node nao respondeu. $comoInstalarNode" }
-        if ([int]$Matches[1] -lt 24) { Fail "o Node em $node e' o $versaoNode, antigo demais para o tether. $comoInstalarNode" }
+        if ($node) { try { $versaoNode = "$(& $node --version)".Trim() } catch { } }
+        $temNode = ($versaoNode -match '^v(\d+)\.') -and ([int]$Matches[1] -ge 24)
+
+        $Sufixo = ''
+        if ($env:TETHER_WITH_NODE -eq '1' -or -not $temNode) {
+            $Sufixo = '-node'
+            $motivo = if ($env:TETHER_WITH_NODE -eq '1') { 'pedido por TETHER_WITH_NODE' }
+                      elseif ($versaoNode) { "o Node desta maquina e' o $versaoNode, e o tether precisa do 24" }
+                      else { 'nao encontrei o Node 24 nesta maquina' }
+            Write-Host ""
+            Write-Host "  Vou baixar a versao com o Node embutido ($motivo)."
+            if ($env:TETHER_NODE -and -not $temNode) {
+                Write-Host "  Atencao: apague a variavel TETHER_NODE, que aponta para um Node que nao serve." -ForegroundColor Yellow
+            }
+        }
 
         TetherAberto
 
@@ -100,7 +130,7 @@
                 if ($r.tag_name -notmatch '^tether-v(\d+\.\d+\.\d+)$') { continue }
                 $texto = $Matches[1]
                 $nomes = @($r.assets | ForEach-Object { $_.name })
-                if (($nomes -notcontains "tether-$texto-win-x64.exe") -or ($nomes -notcontains 'SHA256SUMS')) { continue }
+                if (($nomes -notcontains "tether-$texto-win-x64$Sufixo.exe") -or ($nomes -notcontains 'SHA256SUMS')) { continue }
                 $v = [version]$texto
                 if ((-not $melhor) -or ($v -gt $melhor)) { $melhor = $v }
             }
@@ -108,7 +138,7 @@
             $Version = $melhor.ToString()
         }
 
-        $Asset   = "tether-$Version-win-x64.exe"
+        $Asset   = "tether-$Version-win-x64$Sufixo.exe"
         $BaseUrl = "$DownloadUrl/tether-v$Version"
 
         Write-Host ""
@@ -134,7 +164,7 @@
         New-Item -ItemType Directory -Path $Pasta -Force | Out-Null
         $Instalador = Join-Path $Pasta $Asset
 
-        Write-Host "  Baixando... (sao cerca de 130 MB, pode levar alguns minutos)"
+        Write-Host "  Baixando... (passa de 100 MB, pode levar alguns minutos)"
         try {
             Invoke-WebRequest -Uri "$BaseUrl/$Asset" -OutFile $Instalador -UseBasicParsing
         } catch {
