@@ -26,8 +26,8 @@ Encerre o tether (**Arquivo → Sair e encerrar tudo…**) e rode a mesma linha 
 
 | | Com o Node embutido | Sem o Node (exige Node 24) |
 |---|---|---|
-| Instalador | [tether-0.1.2-win-x64-node.exe](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.2/tether-0.1.2-win-x64-node.exe) | [tether-0.1.2-win-x64.exe](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.2/tether-0.1.2-win-x64.exe) | <!-- secret-guard:allow (public download URL) -->
-| Sem instalar (descompacte e abra o `tether.exe`) | [.zip](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.2/tether-0.1.2-win-x64-node.zip) | [.zip](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.2/tether-0.1.2-win-x64.zip) | <!-- secret-guard:allow (public download URL) -->
+| Instalador | [tether-0.1.3-win-x64-node.exe](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.3/tether-0.1.3-win-x64-node.exe) | [tether-0.1.3-win-x64.exe](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.3/tether-0.1.3-win-x64.exe) | <!-- secret-guard:allow (public download URL) -->
+| Sem instalar (descompacte e abra o `tether.exe`) | [.zip](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.3/tether-0.1.3-win-x64-node.zip) | [.zip](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.3/tether-0.1.3-win-x64.zip) | <!-- secret-guard:allow (public download URL) -->
 
 O app ainda **não é assinado**. Ao abrir o `.exe` baixado pelo navegador, o Windows mostra o aviso "O Windows protegeu seu computador": clique em **Mais informações** e depois em **Executar assim mesmo**.
 
@@ -39,6 +39,7 @@ Fechar a janela só desconecta: os agentes continuam rodando e voltam ao reabrir
 
 | Versão | Plataforma | Release |
 |---|---|---|
-| 0.1.2 | Windows 64 bits (não assinado) — instalação por uma linha no PowerShell, com ou sem o Node embutido | `tether-v0.1.2` |
+| 0.1.3 | Windows 64 bits (não assinado) — corrige a vista de terminal, que abria em branco no app instalado | `tether-v0.1.3` |
+| 0.1.2 | Windows 64 bits (não assinado) — **não use**: a vista de terminal abre em branco | `tether-v0.1.2` |
 | 0.1.1 | Windows 64 bits (não assinado) — corrige o tetherd que não subia no app instalado | `tether-v0.1.1` |
 | 0.1.0 | Windows 64 bits (não assinado) — **não use**: o tetherd não sobe | `tether-v0.1.0` |
