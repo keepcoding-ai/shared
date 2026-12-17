@@ -106,12 +106,6 @@
 
         TetherAberto
 
-        if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
-            Write-Host ""
-            Write-Host "  Atencao: nao encontrei o Claude Code. O tether instala mesmo assim, mas os" -ForegroundColor Yellow
-            Write-Host "  terminais abrem o 'claude': instale-o e faca o login antes de usar." -ForegroundColor Yellow
-        }
-
         # --- Qual versao -----------------------------------------------------
 
         if ($env:TETHER_VERSION) {

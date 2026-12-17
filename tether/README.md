@@ -14,7 +14,7 @@ Não precisa de administrador. A linha escolhe sozinha qual das duas versões ba
 
 ## Antes de instalar
 
-- **Claude Code** instalado. O login na Anthropic só é preciso para usar o Claude Code sozinho: pela Soul, ele usa a conta do agente.
+- Os agentes de linha de comando que você já usa (Claude Code, Codex e outros): o tether abre os que estiverem instalados na máquina. Instale o que for usar. O login na Anthropic só é preciso para usar o Claude Code sozinho: pela Soul, ele usa a conta do agente.
 - Só para a versão sem Node: **Node 24 ou mais novo** instalado e no PATH (https://nodejs.org), ou a variável `TETHER_NODE` apontando para o `node.exe`.
 - A versão com o Node embutido traz só o `node`, sem `npm` nem `npx`: ferramentas que dependem deles (por exemplo, um servidor MCP iniciado com `npx`) pedem o Node instalado na máquina.
 
