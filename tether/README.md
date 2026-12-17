@@ -31,6 +31,29 @@ Encerre o tether (**Arquivo → Sair e encerrar tudo…**) e rode a mesma linha 
 
 O app ainda **não é assinado**. Ao abrir o `.exe` baixado pelo navegador, o Windows mostra o aviso "O Windows protegeu seu computador": clique em **Mais informações** e depois em **Executar assim mesmo**.
 
+## Agentes derivados
+
+Um **agente derivado** é um agente seu, com nome, ícone e comando de lançamento próprios, que herda do Claude Code tudo o que o tether já faz com ele: retomar a sessão, medidor de contexto, aviso de fim de turno, skills e MCP. Só muda o que você preencher. Hoje o Claude Code é o único agente de onde se pode derivar.
+
+**Criar**
+
+1. Abra **Exibir → Perfis de lançamento…**.
+2. Na lista, no título do **Claude**, clique em **Derivar agente**.
+3. Preencha:
+   - **Derivado de**: o agente base (Claude).
+   - **Nome**: como ele aparece na lista, no campo *Agente* e na aba da guia.
+   - **Comando**: o programa que roda no lugar do `claude.exe`. Use **Procurar…** para escolher um `.exe` ou `.cmd`. Ele recebe os mesmos argumentos que o tether passaria ao Claude Code.
+   - **Pasta de config**: onde esse agente guarda sessões e login. O tether olha ali para retomar a conversa e medir o contexto. Vazio vale `~/.claude`. O tether não passa essa pasta ao programa: quem define a pasta de verdade continua sendo o comando.
+   - **Ícone**: escolha um da grade ou use **Enviar…** com um SVG ou PNG seu.
+   - **Cor** do ícone.
+4. Confira a **Prévia** e clique em **Criar agente** (`Ctrl+Enter` também salva).
+
+**Usar.** O agente derivado aparece como uma seção própria na lista de perfis, marcada com "derivado de Claude". Dali você cria perfis para ele, como faz com qualquer agente. Ele também aparece no campo *Agente* ao abrir um painel novo, e a aba mostra o ícone dele.
+
+**Editar, duplicar, apagar.** Clique no agente derivado na lista: o mesmo formulário abre com **Salvar agente**, **Duplicar** (começa uma cópia, "(cópia)" no nome) e **Apagar agente…**. Apagar também apaga os perfis dele, e o tether pergunta antes; painéis que o usavam ficam na lista como "Agente indisponível".
+
+Os agentes derivados ficam no arquivo `agents.json`, em `%LOCALAPPDATA%\tether`, junto dos seus outros dados.
+
 ## Fechar e encerrar
 
 Fechar a janela só desconecta: os agentes continuam rodando e voltam ao reabrir o app. Para encerrar tudo, use **Arquivo → Sair e encerrar tudo…** (`Ctrl+Shift+Q`).
@@ -39,8 +62,10 @@ Fechar a janela só desconecta: os agentes continuam rodando e voltam ao reabrir
 
 | Versão | Plataforma | Release |
 |---|---|---|
-| 0.1.4 | Windows 64 bits (não assinado) — agentes derivados: um agente com nome, ícone, pasta de configuração e comando de lançamento próprios, a partir do Claude Code | `tether-v0.1.4` |
+| 0.1.4 | Windows 64 bits (não assinado) — agentes derivados: um agente com nome, ícone, pasta de configuração e comando de lançamento próprios, a partir do Claude Code (veja "Agentes derivados") | `tether-v0.1.4` |
 | 0.1.3 | Windows 64 bits (não assinado) — corrige a vista de terminal, que abria em branco no app instalado | `tether-v0.1.3` |
 | 0.1.2 | Windows 64 bits (não assinado) — **não use**: a vista de terminal abre em branco | `tether-v0.1.2` |
 | 0.1.1 | Windows 64 bits (não assinado) — corrige o tetherd que não subia no app instalado | `tether-v0.1.1` |
 | 0.1.0 | Windows 64 bits (não assinado) — **não use**: o tetherd não sobe | `tether-v0.1.0` |
+
+Todas as versões são pré-lançamentos. A linha de instalação instala sempre a mais nova que tem instalador e `SHA256SUMS`; as releases 0.1.0 e 0.1.1 não têm `SHA256SUMS`, então a linha as ignora.
