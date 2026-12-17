@@ -22,28 +22,18 @@ Esta página muda quando o primeiro arquivo de Mac ou Linux sair.
 
 ## Qual versão você recebe
 
-| Como você instala | Versão de hoje |
-|---|---|
-| A linha acima, sem mais nada (canal **stable**) | **0.1.182**, a única versão marcada como estável |
-| Com `HANDS_CHANNEL=latest` (canal **latest**) | **0.2.6**, a mais nova |
-| Com `HANDS_VERSION=<versão>` | exatamente a que você pedir |
+A linha acima instala a **0.2.6**, a versão estável mais nova. Rodar a linha de
+novo, a qualquer hora, atualiza a versão instalada.
 
-A 0.2.6 é um **pré-lançamento**: está publicada e funciona, mas ainda não foi
-promovida a estável, por isso a linha padrão não a instala. Para instalar a 0.2.6
-agora, cole no PowerShell, antes da linha de instalação:
+Para conferir depois de instalar, abra uma janela nova do terminal e digite
+`hands --version`: a resposta é `hands 0.2.6`.
 
-```powershell
-$env:HANDS_CHANNEL = 'latest'
-```
-
-ou peça a versão exata:
+Para uma versão exata, cole no PowerShell antes da linha de instalação, na mesma
+janela:
 
 ```powershell
 $env:HANDS_VERSION = '0.2.6'
 ```
-
-Depois rode a linha de instalação na mesma janela. Rodar a linha de novo, a
-qualquer hora, atualiza a versão instalada.
 
 ## Começar
 
@@ -110,9 +100,8 @@ Digite `hands doctor`: ele confere a instalação e diz o que está errado.
 ## Abrir outro programa falando pelo agente
 
 Da 0.2.6 em diante, o `hands launch` abre outro programa de linha de comando, como o
-Claude Code, deixando o seu agente presente nele: o programa roda com o próprio
-modelo e o próprio login, e ganha uma ferramenta para levar o pensamento dele ao
-agente e trazer a resposta de volta.
+Claude Code, falando pelo servidor da sua organização: o programa usa os modelos e
+a conta do agente, e não o login próprio dele.
 
 ```
 hands launch claude -H <endereço do servidor> -a <id do agente>
@@ -125,6 +114,6 @@ Sem nome, `hands launch` mostra a lista dos programas que sabe abrir, e
 
 | Versão | Plataforma | Canal | Release |
 |---|---|---|---|
-| 0.2.6 | Windows 64 bits (assinado) | latest (pré-lançamento) | `hands-v0.2.6` |
+| 0.2.6 | Windows 64 bits (assinado) | stable (a que a linha padrão instala) | `hands-v0.2.6` |
 | 0.1.184 | Windows 64 bits | latest (pré-lançamento) — só testou o `hands update`; sem mudança de produto | `hands-v0.1.184` |
-| 0.1.182 | Windows 64 bits | stable (a que a linha padrão instala) | `hands-v0.1.182` |
+| 0.1.182 | Windows 64 bits | stable (antiga) | `hands-v0.1.182` |

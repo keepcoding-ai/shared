@@ -123,13 +123,11 @@ pelo prefixo `hands-v`. Não existe tag nem pasta de canal.
 - **Sempre `--latest=false`**: o selo "Latest" do repositório shared não pode ser
   roubado por um hands, porque ele guarda outros projetos.
 
-**Estado em 17/12/2026:** a única release `hands-v*` não pré-lançamento e não rascunho é
-a `0.1.182`, então a linha padrão de instalação (stable) entrega a 0.1.182; a 0.2.6 e a
-0.1.184 são pré-lançamentos e só chegam por `HANDS_CHANNEL=latest` ou `HANDS_VERSION`.
-Como o auto-update padrão é `latest`, uma 0.1.182 instalada sobe sozinha para a mais
-nova se o atualizador dela já existir. A `0.1.183` é rascunho (retirada). O
-`README.md` conta isso em "Qual versão você recebe": ao promover uma versão, atualize
-essa tabela e a de "Versões".
+**Estado em 17/12/2026:** a `0.2.6` foi promovida a estável, então a linha padrão de
+instalação (stable) entrega a 0.2.6 (conferido rodando a linha do `README.md`). A
+`0.1.182` é a estável anterior, a `0.1.184` é pré-lançamento e a `0.1.183` é rascunho
+(retirada). O `README.md` conta a versão em "Qual versão você recebe": ao promover uma
+versão, atualize essa seção e a tabela de "Versões".
 
 Os instaladores resolvem a versão pela API (maior `hands-v*` do canal), então
 **publicar não exige mexer em instalador nem commitar na `main`**.
