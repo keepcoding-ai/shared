@@ -6,21 +6,44 @@ computador em que ele pode trabalhar.
 
 ## Instalar
 
-**Windows** — abra o *PowerShell*, cole a linha abaixo e aperte Enter:
+Por enquanto o hands existe para **Windows 64 bits**. Abra o *PowerShell*, cole a
+linha abaixo e aperte Enter:
 
 ```powershell
 irm https://raw.githubusercontent.com/keepcoding-ai/shared/main/hands/install.ps1 | iex
 ```
 
-**Mac ou Linux** — abra o *Terminal*, cole a linha abaixo e aperte Enter:
+Não precisa de administrador. Quando terminar, feche essa janela e abra uma nova.
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/keepcoding-ai/shared/main/hands/install.sh | sh
+**Mac e Linux:** ainda não há programa para essas máquinas em nenhuma versão
+publicada. O instalador de Mac e Linux (`install.sh`) está pronto, mas hoje ele
+termina com "a versão … não tem arquivo para este computador" e não instala nada.
+Esta página muda quando o primeiro arquivo de Mac ou Linux sair.
+
+## Qual versão você recebe
+
+| Como você instala | Versão de hoje |
+|---|---|
+| A linha acima, sem mais nada (canal **stable**) | **0.1.182**, a única versão marcada como estável |
+| Com `HANDS_CHANNEL=latest` (canal **latest**) | **0.2.6**, a mais nova |
+| Com `HANDS_VERSION=<versão>` | exatamente a que você pedir |
+
+A 0.2.6 é um **pré-lançamento**: está publicada e funciona, mas ainda não foi
+promovida a estável, por isso a linha padrão não a instala. Para instalar a 0.2.6
+agora, cole no PowerShell, antes da linha de instalação:
+
+```powershell
+$env:HANDS_CHANNEL = 'latest'
 ```
 
-Quando terminar, feche essa janela e abra uma nova.
+ou peça a versão exata:
 
-> Por enquanto só há versão para **Windows**. Mac e Linux entram em breve.
+```powershell
+$env:HANDS_VERSION = '0.2.6'
+```
+
+Depois rode a linha de instalação na mesma janela. Rodar a linha de novo, a
+qualquer hora, atualiza a versão instalada.
 
 ## Começar
 
@@ -62,34 +85,46 @@ Para abrir sem emprestar nenhuma pasta: `hands --no-hands`.
 
 ## Atualizar
 
-Não é preciso fazer nada. O `hands` confere sozinho, em segundo plano, se há
-versão nova e, quando há, ela entra na próxima vez que você abrir o programa.
-Se o computador estiver sem internet, ele abre normalmente na versão que já tem.
+O `hands` confere sozinho, em segundo plano, se há versão nova e, quando há, ela
+entra na próxima vez que você abrir o programa. Se o computador estiver sem
+internet, ele abre normalmente na versão que já tem.
 
-Para atualizar agora: `hands update`.
+O canal da atualização automática começa em `latest`: mesmo quem instalou pela
+linha padrão (stable) passa a receber as versões novas, pré-lançamentos
+incluídos, assim que saem. Para ficar só no que foi promovido a estável, mude o
+canal para `stable` no `/config` (veja abaixo).
+
+Para atualizar agora: `hands update` (existe da 0.1.184 em diante).
 
 Para desligar a atualização automática, ou escolher o canal, use o `/config`
 dentro do `hands`:
 
 - **Auto-updates** — liga e desliga.
 - **Auto-update channel** — `stable` recebe só as versões que já provaram bem em
-  uso; `latest` recebe toda versão nova, assim que sai.
+  uso; `latest` (o padrão) recebe toda versão nova, assim que sai.
 
 ## Algo não funciona?
 
 Digite `hands doctor`: ele confere a instalação e diz o que está errado.
 
-## Canal das versões mais novas
+## Abrir outro programa falando pelo agente
 
-A linha de instalação acima instala a versão **estável**. Quem quer a mais nova
-cola, antes da linha, no PowerShell:
+Da 0.2.6 em diante, o `hands launch` abre outro programa de linha de comando, como o
+Claude Code, deixando o seu agente presente nele: o programa roda com o próprio
+modelo e o próprio login, e ganha uma ferramenta para levar o pensamento dele ao
+agente e trazer a resposta de volta.
 
-```powershell
-$env:HANDS_CHANNEL = 'latest'
+```
+hands launch claude -H <endereço do servidor> -a <id do agente>
 ```
 
-e no Terminal:
+Sem nome, `hands launch` mostra a lista dos programas que sabe abrir, e
+`hands launch --help` explica todas as opções.
 
-```sh
-export HANDS_CHANNEL=latest
-```
+## Versões
+
+| Versão | Plataforma | Canal | Release |
+|---|---|---|---|
+| 0.2.6 | Windows 64 bits (assinado) | latest (pré-lançamento) | `hands-v0.2.6` |
+| 0.1.184 | Windows 64 bits | latest (pré-lançamento) — só testou o `hands update`; sem mudança de produto | `hands-v0.1.184` |
+| 0.1.182 | Windows 64 bits | stable (a que a linha padrão instala) | `hands-v0.1.182` |

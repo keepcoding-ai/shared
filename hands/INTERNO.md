@@ -1,8 +1,9 @@
 # hands — notas internas (time)
 
 Não referenciado pela página do `hands`. É aqui que mora o que o time precisa
-saber e o usuário final não. O código vive em `workspace/soul-cli` (o hands é uma
-variante do mesmo pacote); o plano e as decisões, na frente `hands-cli`.
+saber e o usuário final não. O código vive no repositório soul-cli, de onde o hands
+sai como uma variante do pacote (o soul-cli em si não é público e não está aqui); o
+plano e as decisões, na frente `hands-cli`.
 
 O que o hands é: o cliente de terminal dos agentes do Atrium para a pessoa comum
 de um tenant. Conversa com o agente pela linha de comando e empresta a ele as
@@ -11,19 +12,18 @@ nunca roda um motor local e nunca gerencia nada.
 
 ## Como os arquivos são gerados
 
-Tudo por um comando, a partir de `workspace/soul-cli` (padrão: ensaio, não publica):
+Tudo por um comando, a partir da raiz do repositório soul-cli (padrão: ensaio, não publica):
 
 ```sh
 bun scripts/release.ts --variant hands             # ensaio: faz tudo local e IMPRIME os comandos que escreveriam no GitHub
 bun scripts/release.ts --variant hands --execute   # publica
 ```
 
-**A versão é a do pacote**: o hands usa o mesmo `version` do `package.json` do
-soul-cli (o `--version` dele diz `hands <versão>`). Não há contagem própria; cada
-bump do pacote que se queira publicar como hands vira uma release `hands-v<versão>`,
-independente de existir a `soul-cli-v<versão>` correspondente.
+**A versão é a do pacote**: o hands usa o `version` do `package.json` do repositório
+(o `--version` dele diz `hands <versão>`). Não há contagem própria; cada bump do
+pacote que se queira publicar como hands vira uma release `hands-v<versão>`.
 
-**Sempre assinado (regra da casa, o método não varia).** Igual ao soul-cli: o `.exe`
+**Sempre assinado (regra da casa, o método não varia).** O `.exe`
 sai com Authenticode (`ATRIUM_SIGN_THUMBPRINT`, ou `ATRIUM_SIGN_COMMAND`), então o
 release roda sob o dotenvx:
 
@@ -42,8 +42,8 @@ nem ler o `.env`/thumbprint em log.
 a partir dos pacotes que REALMENTE entraram no bundle do hands. O arquivo vai como
 asset da release e entra no `SHA256SUMS`.
 
-Por baixo (diferente do soul-cli: **não há motor embutido**, então não há `--embed`
-nem pacotes externos; o bundle já é um arquivo só):
+Por baixo (**não há motor embutido**, então não há `--embed` nem pacotes externos;
+o bundle já é um arquivo só):
 
 ```sh
 bun run scripts/build.ts --variant hands --outdir <pasta>/build    # <pasta>/build/hands.mjs
@@ -71,10 +71,12 @@ Toda release leva ainda `SHA256SUMS` (formato `sha256sum`, dois espaços, um arq
 por linha) e `THIRD-PARTY-NOTICES.md`. Binários crus, sem compactação. Windows ARM64
 não tem build próprio: o `install.ps1` instala o x64, que o Windows executa por emulação.
 
-**Bun 1.3.14 compila só o alvo nativo (Windows x64).** Os outros exigem **bun >= 1.4**;
-o release pula os que não dá, com aviso. Enquanto for assim, a primeira release só
-tem o `.exe`, e a página diz "por enquanto só Windows". Quando os cinco saírem,
-tire essa frase do `README.md`.
+**Bun 1.3.14 compila só o alvo nativo (Windows x64).** Os outros exigem **bun >= 1.4**
+(com o 1.3.14, baixar o runtime de outra plataforma falha com `Failed to extract
+executable`); o release pula os que não dá, com aviso. Por isso toda release até a
+0.2.6 só tem o `.exe`, e o `README.md` diz que Mac e Linux ainda não existem e tira
+o `install.sh` da linha de instalação. Quando os cinco saírem, devolva a linha do Mac
+e do Linux ao `README.md` e tire o aviso.
 
 ## Contrato com o atualizador (`src/update/release.ts`)
 
@@ -91,13 +93,14 @@ da resposta da API:
 `releaseTagPrefix: 'hands-v'`, `assetPrefix: 'hands-'`, `installedName: 'hands'`,
 `updateMarker: '.hands-update'` (mais `.hands-retired`) e
 `repo: 'keepcoding-ai/shared'`. O atualizador lê essa marca e nunca enxerga
-`soul-cli-v*` (teste `test/hands/release-brand.test.ts`). O `slug` `hands-cli` ficou só
+tags de outros projetos (teste `test/hands/release-brand.test.ts`). O `slug` `hands-cli` ficou só
 para o que vai pelo fio: user-agent, origem do Device Flow, nome do cliente no
 servidor e completion. O executável no disco precisa começar por `hands`
 (`installedName`): o atualizador só se troca se o nome de `process.execPath` bate.
 
-Pré-checagens, publicação e verificação são as do soul-cli: árvore limpa, seção
-`## <versão>` no CHANGELOG, tag inexistente, `gh auth`; depois confere que a release
+Pré-checagens do `release.ts`: árvore limpa, seção `## <versão>` no CHANGELOG, tag
+inexistente (uma tag nunca é reescrita), `gh auth`; no ensaio viram avisos, no
+`--execute` abortam. Depois de publicar, ele confere que a release
 existe, é pré-lançamento, não é a "latest" do repositório, tem todos os arquivos, e
 que o `SHA256SUMS` servido é o gerado.
 
@@ -112,18 +115,28 @@ pelo prefixo `hands-v`. Não existe tag nem pasta de canal.
 | `stable` | idem, **sem** a marca de pré-lançamento         |
 
 - **Publicar** = `--prerelease --latest=false`: nasce em `latest` só.
-- **Promover** = tirar a marca de pré-lançamento: passa a valer em `stable` também.
-- **Retirar** = virar rascunho: nenhum canal oferece. Cópia já instalada não é tocada:
+- **Promover** = tirar a marca de pré-lançamento (`bun scripts/promote.ts <v> --variant hands --execute`):
+  passa a valer em `stable` também. Critério de promoção: decisão de produto em aberto.
+- **Retirar** = virar rascunho (`bun scripts/yank.ts <v> --variant hands --execute`;
+  `--undo` devolve): nenhum canal oferece. Cópia já instalada não é tocada:
   para tirar gente de uma versão ruim, publique uma nova.
 - **Sempre `--latest=false`**: o selo "Latest" do repositório shared não pode ser
   roubado por um hands, porque ele guarda outros projetos.
+
+**Estado em 17/12/2026:** a única release `hands-v*` não pré-lançamento e não rascunho é
+a `0.1.182`, então a linha padrão de instalação (stable) entrega a 0.1.182; a 0.2.6 e a
+0.1.184 são pré-lançamentos e só chegam por `HANDS_CHANNEL=latest` ou `HANDS_VERSION`.
+Como o auto-update padrão é `latest`, uma 0.1.182 instalada sobe sozinha para a mais
+nova se o atualizador dela já existir. A `0.1.183` é rascunho (retirada). O
+`README.md` conta isso em "Qual versão você recebe": ao promover uma versão, atualize
+essa tabela e a de "Versões".
 
 Os instaladores resolvem a versão pela API (maior `hands-v*` do canal), então
 **publicar não exige mexer em instalador nem commitar na `main`**.
 
 ## Atualização automática (no programa)
 
-Código em `src/update/`, o mesmo do soul-cli.
+Código em `src/update/` do repositório.
 
 - Checagem anônima (sem credencial, sem identificador) em segundo plano, logo depois
   de a tela aparecer, no máximo uma a cada 6 h. Fora de `--print`, sem terminal e
@@ -132,8 +145,7 @@ Código em `src/update/`, o mesmo do soul-cli.
   grava um sidecar. **A troca acontece na abertura seguinte**, antes de qualquer
   tela: o binário atual é renomeado para `.…-retired` (o Windows permite renomear um
   `.exe` em uso) e o novo toma o nome. O retired é apagado na abertura seguinte.
-- Configuração em `~/.hands/client.json` (a casa do hands, sem nada compartilhado
-  com o soul-cli): `autoUpdates` (padrão ligado), `autoUpdatesChannel` (padrão
+- Configuração em `~/.hands/client.json` (a casa do hands): `autoUpdates` (padrão ligado), `autoUpdatesChannel` (padrão
   `latest`), `minimumVersion`. Pelo `/config`: **Auto-updates** e **Auto-update
   channel**.
 - `hands update [--channel latest|stable]`: olha agora, sem throttle, troca na hora.
@@ -173,6 +185,11 @@ Medido sob `bun --compile`: `process.execPath` é o próprio binário,
 - `HANDS_SKIP_PATH=1` (só `install.ps1`) não mexe no PATH: existe para a prova do
   instalador não sujar o PATH de quem testa.
 - `HANDS_CHANNEL=latest` e `HANDS_VERSION=x.y.z` escolhem canal e versão exata.
+- Diferença conhecida: o `install.ps1` só considera releases que tenham o `.exe` e o
+  `SHA256SUMS`; o `install.sh` escolhe a maior versão do canal sem olhar os arquivos e
+  só depois descobre que falta o do Mac ou do Linux ("a versão … não tem arquivo para
+  este computador"). Com releases só de Windows, ele falha em vez de cair numa versão
+  anterior com arquivo. Sem efeito hoje (o README não manda ninguém a ele).
 - Instala em `%LOCALAPPDATA%\Programs\hands\hands.exe` (Windows) e `~/.local/bin/hands`
   (Unix).
 
@@ -187,14 +204,13 @@ ou assinatura de cadeia confiável.
 ## Antes de publicar de verdade
 
 - O repositório shared é **público**: o binário embute dependências de terceiros, e
-  o `THIRD-PARTY-NOTICES.md` acompanha a release.
-- `release.ts`, `promote.ts` e `yank.ts` já aceitam `--variant hands` (tag `hands-v<versão>`,
-  arquivos `hands-*`, build sem `--embed` e sem externos). O ensaio do hands já rodou de
-  ponta a ponta: o `THIRD-PARTY-NOTICES.md` do hands lista 34 pacotes, contra 104 do
-  operador.
+  o `THIRD-PARTY-NOTICES.md` acompanha a release (o do hands lista 34 pacotes, contra
+  104 do operador).
+- `release.ts`, `promote.ts` e `yank.ts` aceitam `--variant hands` (tag `hands-v<versão>`,
+  arquivos `hands-*`, build sem `--embed` e sem externos).
 - A variável de ambiente para desligar a atualização numa execução ainda é a
   `SOUL_CLI_NO_UPDATE`; a decisão sobre as variáveis de ambiente do hands está em aberto.
 - Só Windows por enquanto: o bun 1.3.14 compila só o alvo nativo. Com bun >= 1.4 os
-  cinco alvos saem, e a frase "por enquanto só Windows" sai do `README.md`.
+  cinco alvos saem.
 - Prova de ponta a ponta pendente: instalar pela linha pública numa máquina limpa e
   deixar o atualizador trocar de uma versão para a seguinte.
