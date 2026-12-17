@@ -4,6 +4,11 @@ O **hands** é o terminal dos agentes do Atrium: você conversa com o agente da
 sua organização direto da linha de comando, e empresta a ele as pastas deste
 computador em que ele pode trabalhar.
 
+> **Usa o tether? Você não precisa instalar o hands.** Desde o tether 0.1.5 o
+> hands já vem dentro dele: é só ligar (**Ferramentas → Extensões** no menu **≡**
+> do tether) e entrar na sua conta. Veja a página do [tether](../tether/). A
+> instalação abaixo é para quem quer o hands sozinho, no terminal.
+
 ## Instalar
 
 Por enquanto o hands existe para **Windows 64 bits**. Abra o *PowerShell*, cole a
