@@ -39,7 +39,8 @@ Fechar a janela só desconecta: os agentes continuam rodando e voltam ao reabrir
 
 | Versão | Plataforma | Release |
 |---|---|---|
-| 0.1.3 | Windows 64 bits (não assinado) — corrige a vista de terminal, que abria em branco no app instalado | `tether-v0.1.4` |
+| 0.1.4 | Windows 64 bits (não assinado) — agentes derivados: um agente com nome, ícone, pasta de configuração e comando de lançamento próprios, a partir do Claude Code | `tether-v0.1.4` |
+| 0.1.3 | Windows 64 bits (não assinado) — corrige a vista de terminal, que abria em branco no app instalado | `tether-v0.1.3` |
 | 0.1.2 | Windows 64 bits (não assinado) — **não use**: a vista de terminal abre em branco | `tether-v0.1.2` |
 | 0.1.1 | Windows 64 bits (não assinado) — corrige o tetherd que não subia no app instalado | `tether-v0.1.1` |
 | 0.1.0 | Windows 64 bits (não assinado) — **não use**: o tetherd não sobe | `tether-v0.1.0` |
