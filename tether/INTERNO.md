@@ -24,6 +24,22 @@ npx electron-builder --win --x64 --config electron-builder.node.yml \
   -c.directories.output=<pasta fora do repo> -c.extraMetadata.version=<v>
 ```
 
+## O hands embutido
+
+O instalador carrega o `hands.exe` dentro (em `resources/hands`), nas duas
+variantes (com e sem Node). A versão vem de um lugar só: `handsVersion` no
+`package.json` do tether (hoje 0.2.6). `scripts/fetch-hands.mjs` baixa o
+`hands-windows-x64.exe` da release pública `hands-v<handsVersion>` deste
+repositório, confere com o `SHA256SUMS` dela e guarda em `.tmp/hands-cache/`;
+rode-o antes do `electron-builder`, nas duas variantes. O `electron-builder.yml`
+tem o `extraResources` do hands; o `electron-builder.node.yml` **não o repete**
+(só soma o Node): como os `extraResources` de uma configuração estendida são
+concatenados, repetir copia o hands duas vezes e o build falha com EBUSY. Para
+subir a versão do hands, mude `handsVersion`, publique a nova release do hands
+antes e gere uma versão nova do tether: o hands embutido não se atualiza sozinho.
+Em tempo de execução o tether copia o programa para
+`%LOCALAPPDATA%\tether\hands\bin\<versão>\` e usa `...\hands\data` como dados.
+
 A configuração é o `electron-builder.yml`; o
 `scripts/installer.nsh` para a instalação quando a pasta instalada contém os
 dados do tether (`%LOCALAPPDATA%\tether`), que nunca se apagam.
@@ -61,10 +77,19 @@ rascunho (pré-lançamento vale) que tenha o `.exe` que vai baixar (com ou sem
 `-node`, conforme a máquina; `TETHER_WITH_NODE=1` força o `-node`) e o `SHA256SUMS`. Releases sem
 `SHA256SUMS` (0.1.0 e 0.1.1) são ignoradas por ele. `TETHER_VERSION` fixa uma versão.
 
+## Estado da 0.1.5
+
+Pré-lançamento `tether-v0.1.5`, com os cinco arquivos (os quatro e o
+`SHA256SUMS`). Traz o hands 0.2.6 embutido e o padrão novo de extensões: em
+instalação nova só o Claude Code e o Codex vêm ligados (o resto, hands e
+"Claude pela Soul" inclusos, liga-se na tela Extensões). O login antigo do
+hands (`%USERPROFILE%\.hands`) não migra para a pasta do tether. O
+`install.ps1` não avisa mais sobre o Claude Code.
+
 ## Assinatura (pendência a decidir)
 
 Hoje o tether sai **sem assinatura** (`signExecutable: false` no
-`electron-builder.yml`), da 0.1.0 à 0.1.4, e o `README.md` diz isso. A regra da casa é
+`electron-builder.yml`), da 0.1.0 à 0.1.5, e o `README.md` diz isso. A regra da casa é
 que executável sai assinado (o hands já sai); a decisão de assinar o tether segue em
 aberto. Quem baixa pelo navegador vê o aviso do SmartScreen.
 

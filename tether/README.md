@@ -15,19 +15,49 @@ Não precisa de administrador. A linha escolhe sozinha qual das duas versões ba
 ## Antes de instalar
 
 - Os agentes de linha de comando que você já usa (Claude Code, Codex e outros): o tether abre os que estiverem instalados na máquina. Instale o que for usar. O login na Anthropic só é preciso para usar o Claude Code sozinho: pela Soul, ele usa a conta do agente.
+- O **hands** já vem dentro do tether: é uma instalação só. Você não instala o hands à parte e nada é colocado no PATH. O tether guarda o programa em `%LOCALAPPDATA%\tether\hands\bin\<versão>\` e o login e a conta do hands em `%LOCALAPPDATA%\tether\hands\data`. O hands embutido não se atualiza sozinho: a versão dele vem com a do tether.
 - Só para a versão sem Node: **Node 24 ou mais novo** instalado e no PATH (https://nodejs.org), ou a variável `TETHER_NODE` apontando para o `node.exe`.
 - A versão com o Node embutido traz só o `node`, sem `npm` nem `npx`: ferramentas que dependem deles (por exemplo, um servidor MCP iniciado com `npx`) pedem o Node instalado na máquina.
+
+## Ligar um agente
+
+Em uma instalação nova, só o **Claude Code** e o **Codex** vêm ligados. Estes vêm **desligados** até você ligar:
+
+- **hands**
+- **Claude pela Soul** (segue o hands: liga e desliga junto com ele)
+- **soul**
+- **CodeWhale**
+- **Hermes**
+- **oh-my-pi**
+- **OpenCode**
+- **OpenClaude**
+- **OpenClaw**
+
+**Para usar os agentes da sua organização, ligue o hands e entre na sua conta.**
+
+Para ligar:
+
+1. Abra o menu **≡** do app e escolha **Ferramentas → Extensões**.
+2. Na lista, ache o agente (por exemplo, **hands**) e clique no botão dele, que mostra **Desligada**: passa a mostrar **Ligada**.
+3. Clique em **Reiniciar o app** (aparece no alto da tela depois da mudança). Os agentes que estão rodando continuam rodando.
+
+Depois do reinício, o agente aparece na lista de agentes ao abrir um painel novo. Para desligar, o mesmo caminho: clique em **Ligada** e reinicie o app. No hands, a conta é a do hands embutido: na primeira vez, ele pede o endereço do servidor e a sua entrada, como descreve a página do [hands](../hands/).
 
 ## Atualizar
 
 Encerre o tether (**Arquivo → Sair e encerrar tudo…**) e rode a mesma linha de novo. Seus dados, em `%LOCALAPPDATA%\tether`, ficam como estão; não apague essa pasta.
 
+**Quem atualiza para a 0.1.5, leia:**
+
+- Quem já tinha uma escolha de agentes gravada continua como estava. Quem via hands, soul, CodeWhale, Hermes, oh-my-pi, OpenCode, OpenClaude e OpenClaw só por serem o padrão deixa de vê-los ao atualizar, até ligar em **Ferramentas → Extensões** (veja "Ligar um agente").
+- Quem já usava o hands entra de novo na conta: o login antigo, em `%USERPROFILE%\.hands`, não é levado para a pasta nova do tether.
+
 ## Baixar à mão
 
 | | Com o Node embutido | Sem o Node (exige Node 24) |
 |---|---|---|
-| Instalador | [tether-0.1.4-win-x64-node.exe](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.4/tether-0.1.4-win-x64-node.exe) | [tether-0.1.4-win-x64.exe](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.4/tether-0.1.4-win-x64.exe) | <!-- secret-guard:allow (public download URL) -->
-| Sem instalar (descompacte e abra o `tether.exe`) | [.zip](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.4/tether-0.1.4-win-x64-node.zip) | [.zip](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.4/tether-0.1.4-win-x64.zip) | <!-- secret-guard:allow (public download URL) -->
+| Instalador | [tether-0.1.5-win-x64-node.exe](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.5/tether-0.1.5-win-x64-node.exe) | [tether-0.1.5-win-x64.exe](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.5/tether-0.1.5-win-x64.exe) | <!-- secret-guard:allow (public download URL) -->
+| Sem instalar (descompacte e abra o `tether.exe`) | [.zip](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.5/tether-0.1.5-win-x64-node.zip) | [.zip](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.5/tether-0.1.5-win-x64.zip) | <!-- secret-guard:allow (public download URL) -->
 
 O app ainda **não é assinado**. Ao abrir o `.exe` baixado pelo navegador, o Windows mostra o aviso "O Windows protegeu seu computador": clique em **Mais informações** e depois em **Executar assim mesmo**.
 
@@ -62,6 +92,7 @@ Fechar a janela só desconecta: os agentes continuam rodando e voltam ao reabrir
 
 | Versão | Plataforma | Release |
 |---|---|---|
+| 0.1.5 | Windows 64 bits (não assinado) — o hands já vem dentro do tether (uma instalação só); em instalação nova só o Claude Code e o Codex vêm ligados e os outros agentes se ligam em Ferramentas → Extensões (veja "Ligar um agente"); a lista de agentes do gerenciador de perfis quebra em linhas e cabe na janela | `tether-v0.1.5` |
 | 0.1.4 | Windows 64 bits (não assinado) — agentes derivados: um agente com nome, ícone, pasta de configuração e comando de lançamento próprios, a partir do Claude Code (veja "Agentes derivados") | `tether-v0.1.4` |
 | 0.1.3 | Windows 64 bits (não assinado) — corrige a vista de terminal, que abria em branco no app instalado | `tether-v0.1.3` |
 | 0.1.2 | Windows 64 bits (não assinado) — **não use**: a vista de terminal abre em branco | `tether-v0.1.2` |
