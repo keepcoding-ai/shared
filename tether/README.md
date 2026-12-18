@@ -47,7 +47,11 @@ Depois do reinício, o agente aparece na lista de agentes ao abrir um painel nov
 
 Encerre o tether (**Arquivo → Sair e encerrar tudo…**) e rode a mesma linha de novo. Seus dados, em `%LOCALAPPDATA%\tether`, ficam como estão; não apague essa pasta.
 
-**Quem atualiza para a 0.1.5, leia:**
+**Quem atualiza para a 0.1.9, leia:**
+
+- Os perfis "Claude modo dev" e "Claude pela Soul" já gravados numa instalação antiga continuam no arquivo; apague-os em **Perfis de lançamento** se não os usa.
+
+**Quem vem de versão anterior à 0.1.5, leia também:**
 
 - Quem já tinha uma escolha de agentes gravada continua como estava. Quem via hands, soul, CodeWhale, Hermes, oh-my-pi, OpenCode, OpenClaude e OpenClaw só por serem o padrão deixa de vê-los ao atualizar, até ligar em **Ferramentas → Extensões** (veja "Ligar um agente").
 - Quem já usava o hands entra de novo na conta: o login antigo, em `%USERPROFILE%\.hands`, não é levado para a pasta nova do tether.
@@ -56,8 +60,8 @@ Encerre o tether (**Arquivo → Sair e encerrar tudo…**) e rode a mesma linha 
 
 | | Com o Node embutido | Sem o Node (exige Node 24) |
 |---|---|---|
-| Instalador | [tether-0.1.5-win-x64-node.exe](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.5/tether-0.1.5-win-x64-node.exe) | [tether-0.1.5-win-x64.exe](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.5/tether-0.1.5-win-x64.exe) | <!-- secret-guard:allow (public download URL) -->
-| Sem instalar (descompacte e abra o `tether.exe`) | [.zip](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.5/tether-0.1.5-win-x64-node.zip) | [.zip](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.5/tether-0.1.5-win-x64.zip) | <!-- secret-guard:allow (public download URL) -->
+| Instalador | [tether-0.1.9-win-x64-node.exe](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.9/tether-0.1.9-win-x64-node.exe) | [tether-0.1.9-win-x64.exe](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.9/tether-0.1.9-win-x64.exe) | <!-- secret-guard:allow (public download URL) -->
+| Sem instalar (descompacte e abra o `tether.exe`) | [.zip](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.9/tether-0.1.9-win-x64-node.zip) | [.zip](https://github.com/keepcoding-ai/shared/releases/download/tether-v0.1.9/tether-0.1.9-win-x64.zip) | <!-- secret-guard:allow (public download URL) -->
 
 O app ainda **não é assinado**. Ao abrir o `.exe` baixado pelo navegador, o Windows mostra o aviso "O Windows protegeu seu computador": clique em **Mais informações** e depois em **Executar assim mesmo**.
 
@@ -92,6 +96,7 @@ Fechar a janela só desconecta: os agentes continuam rodando e voltam ao reabrir
 
 | Versão | Plataforma | Release |
 |---|---|---|
+| 0.1.9 | Windows 64 bits (não assinado) — o hands 0.2.9 vem dentro do tether (uma instalação só); todo agente é editável, inclusive os originais (Claude, Codex, hands): comando, pasta de configuração, linha de comando e variáveis de ambiente; o derivado pode ser excluído, o original tem "Voltar ao padrão"; em instalação nova só o Claude Code e o Codex vêm ligados, e agente de extensão desligada some dos perfis, dos menus de nova guia e da lista de agentes; "Claude pela Soul" vem desligado e não acompanha mais o hands; o perfil "Claude modo dev" deixa de ser criado; Qwen Code, Grok Build, Crush e Aider como extensões, desligadas de fábrica; controles do agente no chat (modelo, esforço, modo, rápido) | `tether-v0.1.9` |
 | 0.1.5 | Windows 64 bits (não assinado) — o hands já vem dentro do tether (uma instalação só); em instalação nova só o Claude Code e o Codex vêm ligados e os outros agentes se ligam em Ferramentas → Extensões (veja "Ligar um agente"); a lista de agentes do gerenciador de perfis quebra em linhas e cabe na janela | `tether-v0.1.5` |
 | 0.1.4 | Windows 64 bits (não assinado) — agentes derivados: um agente com nome, ícone, pasta de configuração e comando de lançamento próprios, a partir do Claude Code (veja "Agentes derivados") | `tether-v0.1.4` |
 | 0.1.3 | Windows 64 bits (não assinado) — corrige a vista de terminal, que abria em branco no app instalado | `tether-v0.1.3` |
