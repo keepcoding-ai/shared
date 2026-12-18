@@ -1,6 +1,6 @@
 Criei o gist. Ele é secreto: só quem tem o link consegue ver.
 
-**https://gist.github.com/gugacoder/55d386791417e35f6a3b19a624a0971d**
+**https://gist.github.com/gugacoder/55d386791417e35f6a3b19a624a0971d** <!-- secret-guard:allow -->
 
 É um roteiro passo a passo pra um agente seguir na máquina do cliente:
 1. Confere se o tether e o Claude Code estão instalados.

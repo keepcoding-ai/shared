@@ -4,9 +4,9 @@ App de computador da **Processa OS**: uma janela própria que abre o Processa OS
 
 ## Baixar (Windows 64 bits)
 
-[processa-os-1.0.0-win-x64-setup.exe](https://github.com/keepcoding-ai/shared/releases/download/processa-desktop-v1.0.0/processa-os-1.0.0-win-x64-setup.exe) — instalador (recomendado)
+[processa-os-1.0.0-win-x64-setup.exe](https://github.com/keepcoding-ai/shared/releases/download/processa-desktop-v1.0.0/processa-os-1.0.0-win-x64-setup.exe) — instalador (recomendado) <!-- secret-guard:allow -->
 
-Também há o [.msi](https://github.com/keepcoding-ai/shared/releases/download/processa-desktop-v1.0.0/processa-os-1.0.0-win-x64.msi), para instalação gerenciada, e uma versão [portátil](https://github.com/keepcoding-ai/shared/releases/download/processa-desktop-v1.0.0/processa-os-1.0.0-win-x64-portable.exe), que abre sem instalar.
+Também há o [.msi](https://github.com/keepcoding-ai/shared/releases/download/processa-desktop-v1.0.0/processa-os-1.0.0-win-x64.msi), para instalação gerenciada, e uma versão [portátil](https://github.com/keepcoding-ai/shared/releases/download/processa-desktop-v1.0.0/processa-os-1.0.0-win-x64-portable.exe), que abre sem instalar. <!-- secret-guard:allow -->
 
 ## Instalar
 
