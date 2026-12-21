@@ -8,6 +8,7 @@ Arquivos públicos compartilhados da equipe.
 - **[eitri-desktop](eitri-desktop/)** — app de computador da Eitri (Mac).
 - **[tether](tether/)** — onde você trabalha com os seus agentes Soul, sozinhos ou com as mãos do Claude Code, sem começar do zero (Windows).
 - **[processa-desktop](processa-desktop/)** — app de computador da Processa OS (Windows).
+- **[portia-desktop](portia-desktop/)** — app de computador da Portia (Windows).
 
 ## Como funciona
 
