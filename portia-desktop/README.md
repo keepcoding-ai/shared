@@ -4,9 +4,9 @@ App de computador da **Portia**: uma janela própria que abre a Portia direto na
 
 ## Baixar (Windows 64 bits)
 
-[portia-desktop-0.1.9-win-x64-setup.exe](https://github.com/keepcoding-ai/shared/releases/download/portia-desktop-v0.1.9/portia-desktop-0.1.9-win-x64-setup.exe) — instalador (recomendado) <!-- secret-guard:allow -->
+[portia-desktop-0.1.10-win-x64-setup.exe](https://github.com/keepcoding-ai/shared/releases/download/portia-desktop-v0.1.10/portia-desktop-0.1.10-win-x64-setup.exe) — instalador (recomendado) <!-- secret-guard:allow -->
 
-Também há o [.msi](https://github.com/keepcoding-ai/shared/releases/download/portia-desktop-v0.1.9/portia-desktop-0.1.9-win-x64.msi), para instalação gerenciada. <!-- secret-guard:allow -->
+Também há o [.msi](https://github.com/keepcoding-ai/shared/releases/download/portia-desktop-v0.1.10/portia-desktop-0.1.10-win-x64.msi), para instalação gerenciada. <!-- secret-guard:allow -->
 
 ## Instalar
 
@@ -20,5 +20,6 @@ Não há atualização automática: versão nova é instalar de novo por cima.
 
 | Versão | Plataforma | Release |
 |---|---|---|
+| 0.1.10 | Windows 64 bits (assinado, certificado próprio) | `portia-desktop-v0.1.10` |
 | 0.1.9 | Windows 64 bits (assinado, certificado próprio) | `portia-desktop-v0.1.9` |
 | 0.1.8 | Windows 64 bits (assinado, certificado próprio) | `portia-desktop-v0.1.8` |
