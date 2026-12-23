@@ -24,7 +24,7 @@ Não precisa de administrador. A linha escolhe sozinha qual das duas versões ba
 Em uma instalação nova, só o **Claude Code** e o **Codex** vêm ligados. Estes vêm **desligados** até você ligar:
 
 - **hands**
-- **Claude pela Soul** (segue o hands: liga e desliga junto com ele)
+- **Claude pela Soul** (liga à parte: ligar o hands não o liga)
 - **soul**
 - **CodeWhale**
 - **Hermes**
