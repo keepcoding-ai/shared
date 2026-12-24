@@ -28,10 +28,13 @@ npx electron-builder --win --x64 --config electron-builder.node.yml \
 
 O instalador carrega o `hands.exe` dentro (em `resources/hands`), nas duas
 variantes (com e sem Node). A versão vem de um lugar só: `handsVersion` no
-`package.json` do tether (hoje 0.2.6). `scripts/fetch-hands.mjs` baixa o
+`package.json` do tether (hoje 0.2.9). `scripts/fetch-hands.mjs` baixa o
 `hands-windows-x64.exe` da release pública `hands-v<handsVersion>` deste
 repositório, confere com o `SHA256SUMS` dela e guarda em `.tmp/hands-cache/`;
-rode-o antes do `electron-builder`, nas duas variantes. O `electron-builder.yml`
+rode-o antes do `electron-builder`, nas duas variantes. Se o hands daquela versão não tem
+release própria (é o caso do 0.2.9), use um arquivo local conferido: `TETHER_HANDS_FILE=<hands.exe>`
+com `TETHER_HANDS_SHA256=<soma>`; o 0.2.9 está no zip da release `tether-v0.1.9`, em
+`resources/hands`. O `electron-builder.yml`
 tem o `extraResources` do hands; o `electron-builder.node.yml` **não o repete**
 (só soma o Node): como os `extraResources` de uma configuração estendida são
 concatenados, repetir copia o hands duas vezes e o build falha com EBUSY. Para
@@ -76,6 +79,13 @@ de versões e, se a versão traz novidade para quem usa, a seção que a explica
 rascunho (pré-lançamento vale) que tenha o `.exe` que vai baixar (com ou sem
 `-node`, conforme a máquina; `TETHER_WITH_NODE=1` força o `-node`) e o `SHA256SUMS`. Releases sem
 `SHA256SUMS` (0.1.0 e 0.1.1) são ignoradas por ele. `TETHER_VERSION` fixa uma versão.
+
+## Estado da 0.1.10
+
+Montada e provada só na máquina local; **ainda não publicada**. Traz o hands 0.2.9, o mesmo da
+0.1.9. Quem entra na conta pela Nova guia liga o hands na hora, sem reiniciar. O "Claude pela
+Soul" (`claude-soul`) está aposentado: só segue ligado para quem já o tinha ligado. Publique a
+release antes de levar o `README.md` ao `main`: os links dele já apontam para a 0.1.10.
 
 ## Estado da 0.1.5
 
