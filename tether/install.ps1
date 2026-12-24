@@ -51,6 +51,9 @@
     }
 
     function TetherAberto {
+        if (TetherDoFonte) {
+            Fail "esta maquina ja tem um tether rodando a partir do codigo-fonte, com os mesmos dados. O instalado tomaria o lugar dele e mexeria nos agentes que estao abertos. Para instalar assim mesmo, encerre aquele tether pelo menu Arquivo -> Sair e encerrar tudo (Ctrl+Shift+Q) e rode esta linha de novo. Nada foi alterado."
+        }
         if (Get-Process -Name 'tether' -ErrorAction SilentlyContinue) {
             Fail "o tether esta aberto. Encerre-o pelo menu Arquivo -> Sair e encerrar tudo (Ctrl+Shift+Q) e rode esta linha de novo. Nada foi alterado."
         }
@@ -64,6 +67,18 @@
                 }
             }
         }
+    }
+
+    # Um tether que roda do codigo-fonte usa a mesma pasta de dados, e o instalado tomaria o lugar do servico dele.
+    # O tetherd.pid diz qual processo e'; a linha de comando, se ele e' de um pacote. O instalador faz a mesma pergunta.
+    function TetherDoFonte {
+        try {
+            $dados = "$env:TETHER_HOME".Trim()
+            if (-not $dados) { $dados = Join-Path $env:LOCALAPPDATA 'tether' }
+            $id = [int](Get-Content -LiteralPath (Join-Path $dados 'tetherd.pid') -TotalCount 1 -ErrorAction Stop)
+            $comando = [string](Get-CimInstance -ClassName Win32_Process -Filter "ProcessId=$id" -ErrorAction Stop).CommandLine
+        } catch { return $false }
+        return ($comando -match '[\\/]src[\\/]daemon[\\/]main\.ts') -and ($comando -notmatch '[\\/]app\.asar\.unpacked[\\/]')
     }
 
     try {

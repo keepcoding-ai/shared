@@ -117,3 +117,6 @@ com o app **instalado** que o tetherd sobe e um terminal abre.
 - Com um processo `tether` rodando, ou outro que cite a pasta de instalação (o
   `tether-ptyd` dura até 5 min depois de sair), ele para sem matar nada: o NSIS em modo
   silencioso poderia fechar os agentes da pessoa.
+- Com um tether rodando do código-fonte na mesma pasta de dados, ele também para. O `.exe` faz a
+  mesma pergunta (`scripts/installer.nsh`, saída 3), para quem o baixa à mão. O zip não tem
+  instalador, então não avisa.
