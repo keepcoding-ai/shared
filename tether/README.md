@@ -16,7 +16,7 @@ Não precisa de administrador. A linha escolhe sozinha qual das duas versões ba
 
 Você precisa do **endereço da sua organização**. Quem cuida dela passa para você.
 
-1. Aperte `Ctrl+N` para abrir a **Nova guia**.
+1. Aperte `Ctrl+N`. Abre uma guia nova, com a lista do que você pode abrir. Nesta página, ela se chama **Nova guia**.
 2. No grupo **Seus agentes**, em **Entrar na sua conta**, clique em **Entrar**.
 3. Escreva o endereço da organização e continue. O tether mostra um código e abre o navegador: confira se o código é o mesmo e confirme ali.
 4. Volte ao tether. Os seus agentes já estão na lista.
